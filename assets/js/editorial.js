@@ -1,3 +1,33 @@
+const siteHeader = document.querySelector('.site-header');
+const siteIndex = document.querySelector('.site-index');
+const readingProgress = document.querySelector('.reading-progress');
+
+function updateHeader() {
+  siteHeader.classList.toggle('is-scrolled', window.scrollY > 44);
+  if (readingProgress) {
+    const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+    readingProgress.style.setProperty('--read', scrollRange > 0 ? window.scrollY / scrollRange : 0);
+  }
+}
+let headerFrame;
+function queueHeaderUpdate() {
+  cancelAnimationFrame(headerFrame);
+  headerFrame = requestAnimationFrame(updateHeader);
+}
+window.addEventListener('scroll', queueHeaderUpdate, {passive: true});
+window.addEventListener('resize', queueHeaderUpdate);
+updateHeader();
+
+document.addEventListener('pointerdown', (event) => {
+  if (siteIndex.open && !siteIndex.contains(event.target)) siteIndex.open = false;
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && siteIndex.open) {
+    siteIndex.open = false;
+    siteIndex.querySelector('summary').focus();
+  }
+});
+
 const themeButton = document.querySelector('.theme-button');
 const documentRoot = document.documentElement;
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
@@ -39,6 +69,8 @@ if (tableOfContents) {
     items.append(item);
   }
   tableOfContents.hidden = !headings.length;
+  const tocDetails = tableOfContents.querySelector('details');
+  tocDetails.open = window.matchMedia('(min-width: 901px)').matches;
 }
 
 const searchPanel = document.querySelector('[data-search]');

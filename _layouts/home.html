@@ -1,35 +1,78 @@
 ---
 layout: editorial
+context: 首页
 ---
 {% assign entries = paginator.posts | default: site.posts %}
+{% assign harbour = site.data.editorial_art.harbour %}
+
 {% if paginator.page == nil or paginator.page == 1 %}
-<section class="home-hero" aria-labelledby="site-title">
-  <div class="home-intro">
-    <p class="eyebrow" lang="en">SUKHA / MARITIME NOTES</p>
-    <h1 id="site-title">{{ site.title | escape }}</h1>
-    <p class="hero-tagline">{{ site.tagline | escape }}</p>
-    <p class="hero-description">{{ site.description | strip | escape }}</p>
-    <a class="text-link hero-link" href="#latest">阅读最新文章</a>
-  </div>
-  {% include editorial-photo.html priority=true %}
-</section>
+  <section class="home-hero" aria-labelledby="site-title">
+    {% include editorial-art.html art=harbour eager=true %}
+    <div class="hero-registration" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="home-annotation" aria-hidden="true"><span>REFUGE / 1901</span></div>
+    <h1 class="film-heading" id="site-title">{{ site.title | escape }}<sup aria-hidden="true">S</sup></h1>
+  </section>
+
+  <section class="home-intro" aria-labelledby="intro-title">
+    <div class="frame">
+      {% include editorial-title-line.html label='01' note='概览' %}
+      <div class="intro-grid">
+        <h2 id="intro-title">{{ site.tagline | escape }}</h2>
+        <div>
+          <p>{{ site.description | strip | escape }}</p>
+          <nav aria-label="阅读与订阅">
+            <a href="{{ '/about/' | relative_url }}">关于</a>
+            <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+            <a href="https://github.com/{{ site.github.username }}">GitHub</a>
+          </nav>
+        </div>
+      </div>
+      {% include editorial-credit.html art=harbour %}
+    </div>
+  </section>
+{% else %}
+  <header class="index-hero">
+    <div class="frame">
+      {% include editorial-title-line.html label='索引' %}
+      <h1 class="film-heading">最新文章</h1>
+    </div>
+  </header>
 {% endif %}
 
-<section class="reading-index" id="latest" aria-labelledby="latest-title">
-  <div class="section-heading">
-    <div><p class="eyebrow" lang="en">WRITING</p><h2 id="latest-title">最新文章</h2></div>
-    <a class="text-link" href="{{ '/archive/' | relative_url }}">全部归档</a>
+<section class="reading-index" aria-labelledby="latest-title" id="latest">
+  <header class="index-hero archive-band">
+    <div class="frame">
+      {% include editorial-title-line.html label='02' note='文章归档' %}
+      <h2 class="film-heading" id="latest-title">文章</h2>
+      <div class="index-notes">
+        <p>检验规范、技术案例与海事法规。</p>
+        <a href="{{ '/archive/' | relative_url }}">查看全部 {{ site.posts.size }} 篇文章</a>
+      </div>
+    </div>
+  </header>
+  <div class="frame home-list">
+    <div class="section-heading"><h2>最新发布</h2><a class="text-link" href="{{ '/archive/' | relative_url }}">全部归档</a></div>
+    <ul class="article-cards">
+      {% for entry in entries %}
+        <li>
+          <a href="{{ entry.url | relative_url }}">
+            {% include editorial-cover.html entry=entry %}
+            <div class="card-meta">
+              <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: '%d.%m.%Y' }}</time>
+              <span>{{ entry.categories.first | escape }}</span>
+            </div>
+            <h3>{{ entry.title | escape }}</h3>
+            {% if entry.description %}<p>{{ entry.description | escape }}</p>{% endif %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    {% if paginator.total_pages > 1 %}
+      <nav class="pagination" aria-label="文章分页">
+        {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">上一页</a>{% endif %}
+        <span>第 {{ paginator.page }} 页 / 共 {{ paginator.total_pages }} 页</span>
+        {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">下一页</a>{% endif %}
+      </nav>
+    {% endif %}
   </div>
-  {% include editorial-post-list.html posts=entries %}
-  {% if paginator.total_pages > 1 %}
-    <nav class="pagination" aria-label="文章分页">
-      {% if paginator.previous_page %}
-        <a href="{{ paginator.previous_page_path | relative_url }}">上一页</a>
-      {% endif %}
-      <span>第 {{ paginator.page }} 页 / 共 {{ paginator.total_pages }} 页</span>
-      {% if paginator.next_page %}
-        <a href="{{ paginator.next_page_path | relative_url }}">下一页</a>
-      {% endif %}
-    </nav>
-  {% endif %}
 </section>

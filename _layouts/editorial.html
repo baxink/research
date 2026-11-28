@@ -7,50 +7,61 @@
   {% seo %}
   <link rel="icon" href="{{ site.avatar | relative_url }}" type="image/png">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}">
   <script>
     try {
       const color = localStorage.getItem('sukha-color');
       if (color === 'light' || color === 'dark') document.documentElement.dataset.color = color;
     } catch {}
   </script>
+  <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}">
   <script src="{{ '/assets/js/editorial.js' | relative_url }}" defer></script>
+  {% if page.layout == 'post' %}
+    <script src="{{ '/assets/js/editorial-art.js' | relative_url }}" defer></script>
+  {% endif %}
 </head>
 <body>
   <a class="skip-link" href="#main">跳至正文</a>
-  {% assign current_path = page.url | remove_first: "index.html" %}
   <header class="site-header">
-    <div class="frame header-inner">
-      <a class="masthead" href="{{ '/' | relative_url }}">
-        <span class="masthead-mark" aria-hidden="true"></span>
-        <span class="masthead-name">{{ site.title | escape }}</span>
-      </a>
-      <nav class="site-nav" aria-label="主导航">
-        {% for item in site.data.editorial_nav %}
-          {% assign active = false %}
-          {% if current_path == item.url %}
-            {% assign active = true %}
-          {% elsif item.url == '/categories/' and page.type == 'category' %}
-            {% assign active = true %}
-          {% endif %}
-          <a href="{{ item.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>
-            <span class="nav-number" aria-hidden="true">{{ item.number }}</span>{{ item.label }}
-          </a>
-        {% endfor %}
-      </nav>
-      <div class="site-tools">
-        <a class="utility-link" href="{{ '/search/' | relative_url }}"{% if current_path == '/search/' %} aria-current="page"{% endif %}>搜索</a>
-        <button class="theme-button" type="button" hidden>切换主题</button>
-      </div>
+    <a class="masthead" href="{{ '/' | relative_url }}">
+      <span class="masthead-mark" aria-hidden="true">S</span>
+      <span class="masthead-name">{{ site.title | escape }}<small>{{ site.tagline | escape }}</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <div>{% for item in site.data.editorial_nav limit: 2 offset: 1 %}{% include editorial-nav-link.html item=item %}{% endfor %}</div>
+      <div>{% for item in site.data.editorial_nav limit: 2 offset: 3 %}{% include editorial-nav-link.html item=item %}{% endfor %}</div>
+      <div>{% for item in site.data.editorial_nav limit: 1 offset: 5 %}{% include editorial-nav-link.html item=item %}{% endfor %}</div>
+    </nav>
+    <div class="site-context" aria-hidden="true">
+      <span><small>页面</small>{{ page.context | default: page.title | default: '首页' | escape }}</span>
+      {% if page.layout == 'post' %}<span><small>浏览</small>文章</span>{% endif %}
     </div>
+    <details class="site-index">
+      <summary>索引 <span aria-hidden="true"></span></summary>
+      <nav class="menu-panel" aria-label="站点索引">
+        {% for item in site.data.editorial_nav %}
+          {% include editorial-nav-link.html item=item %}
+        {% endfor %}
+        <button class="theme-button" type="button" hidden>切换主题</button>
+      </nav>
+    </details>
+    {% if page.layout == 'post' %}<span class="reading-progress" aria-hidden="true"></span>{% endif %}
   </header>
 
-  <main id="main" class="frame" tabindex="-1">{{ content }}</main>
+  <main id="main" tabindex="-1">{{ content }}</main>
 
   <footer class="site-footer">
     <div class="frame footer-inner">
-      <span>{{ site.title | escape }} <span class="footer-identity" lang="en">/ SUKHA</span></span>
-      <nav aria-label="站点链接">
+      <div>
+        <span class="eyebrow" lang="en">SUKHA</span>
+        <p>{{ site.title | escape }}</p>
+      </div>
+      <nav aria-label="阅读">
+        <span class="eyebrow">阅读</span>
+        <a href="{{ '/archive/' | relative_url }}">文章归档</a>
+        <a href="{{ '/categories/' | relative_url }}">分类</a>
+      </nav>
+      <nav aria-label="订阅与代码">
+        <span class="eyebrow">站点</span>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         <a href="https://github.com/{{ site.github.username }}">GitHub</a>
       </nav>

@@ -1,0 +1,5 @@
+<div class="plate-art{% if include.glyphs %} plate-art--glyphs{% endif %}" style="--art-position: {{ include.art.position | default: '50% 50%' | escape }}; --art-mobile-position: {{ include.art.mobile_position | default: include.art.position | default: '50% 50%' | escape }}">
+  <img src="{{ include.art.src | relative_url }}" alt="{{ include.art.alt | escape }}"
+    decoding="async"{% if include.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+  {% if include.glyphs %}<canvas data-glyph-art aria-hidden="true"></canvas>{% endif %}
+</div>
