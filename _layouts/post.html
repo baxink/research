@@ -14,7 +14,7 @@ layout: editorial
 
 <article class="essay">
   <header class="essay-hero{% unless cover.src and cover.alt %} essay-hero--plain{% endunless %}">
-    {% if cover.src and cover.alt %}{% include editorial-art.html art=cover eager=true glyphs=true %}{% endif %}
+    {% if cover.src and cover.alt %}{% include editorial-art.html art=cover %}{% endif %}
     <div class="frame essay-heading">
       <a class="archive-link" href="{{ category_path | relative_url }}"><span class="ring" aria-hidden="true"></span>{{ first_topic | default: '文章' | escape }}</a>
       <div class="essay-meta">
