@@ -1,0 +1,5 @@
+{%- assign item = include.item -%}
+{%- assign current_path = page.url | remove_first: "index.html" -%}
+<a href="{{ item.url | relative_url }}"{% if current_path == item.url %} aria-current="page"{% elsif item.url == '/categories/' and page.type == 'category' %} aria-current="location"{% endif %}>
+  <span class="nav-number" aria-hidden="true">{{ item.number }}</span>{{ item.label }}
+</a>

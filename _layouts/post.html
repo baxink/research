@@ -1,48 +1,60 @@
 ---
 layout: editorial
 ---
+{% assign artwork = site.data.editorial_art[page.artwork] %}
+{% assign cover = page.cover | default: artwork %}
+{% assign first_topic = page.categories.first %}
+{% assign category_path = '/archive/' %}
+{% if first_topic %}
+  {% assign topic_slug = first_topic | slugify: 'default' %}
+  {% assign category_path = '/categories/' | append: topic_slug | append: '/' %}
+{% endif %}
+{% assign reading_text = content | strip_html | normalize_whitespace %}
+{% assign reading_minutes = reading_text.size | plus: 379 | divided_by: 380 | at_least: 1 %}
+
 <article class="essay">
-  <header class="essay-heading">
-    <a class="text-link archive-link" href="{{ '/archive/' | relative_url }}">文章归档</a>
-    <div class="essay-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
-      {% for topic in page.categories %}{% include editorial-topic.html topic=topic %}{% endfor %}
-      {% if page.stability %}<span class="stability">{{ page.stability | escape }}</span>{% endif %}
+  <header class="essay-hero{% unless cover.src and cover.alt %} essay-hero--plain{% endunless %}">
+    {% if cover.src and cover.alt %}{% include editorial-art.html art=cover eager=true glyphs=true %}{% endif %}
+    <div class="frame essay-heading">
+      <a class="archive-link" href="{{ category_path | relative_url }}"><span class="ring" aria-hidden="true"></span>{{ first_topic | default: '文章' | escape }}</a>
+      <div class="essay-meta">
+        <span class="tagbox">文章</span>
+        {% if page.stability %}<span>{{ page.stability | escape }}</span>{% endif %}
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time>
+        <span>约 {{ reading_minutes }} 分钟阅读</span>
+      </div>
+      <div class="essay-headline">
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.description %}<p class="essay-deck">{{ page.description | escape }}</p>{% endif %}
+      </div>
     </div>
-    <h1>{{ page.title | escape }}</h1>
-    {% if page.description %}<p class="essay-deck">{{ page.description | escape }}</p>{% endif %}
   </header>
 
-  {% if page.cover and page.cover.src and page.cover.alt %}
-    <figure class="photo-plate essay-cover">
-      <div class="photo-media">
-        <img src="{{ page.cover.src | relative_url }}" alt="{{ page.cover.alt | escape }}" decoding="async"
-          {% if page.cover.width and page.cover.height %}width="{{ page.cover.width }}" height="{{ page.cover.height }}"{% endif %}>
-      </div>
-      {% if page.cover.caption %}<figcaption>{{ page.cover.caption | escape }}</figcaption>{% endif %}
-    </figure>
-  {% endif %}
-
-  <div class="essay-grid">
-    <div class="prose" id="article-body">{{ content }}</div>
+  <div class="frame essay-grid">
     {% if page.toc != false %}
       <aside class="essay-aside" data-toc hidden>
-        <nav aria-label="文章目录">
-          <p class="eyebrow">本文目录</p>
-          <ol></ol>
-        </nav>
+        <details>
+          <summary>本文目录</summary>
+          <nav aria-label="文章目录"><ol></ol></nav>
+        </details>
       </aside>
     {% endif %}
+    <div class="prose" id="article-body">{{ content }}</div>
+    {% if cover.source %}{% include editorial-credit.html art=cover %}
+    {% elsif cover.caption %}<p class="art-credit">{{ cover.caption | escape }}</p>{% endif %}
   </div>
 
   {% if page.next or page.previous %}
-    <nav class="essay-neighbors" aria-label="相邻文章">
-      {% if page.previous %}
-        <a href="{{ page.previous.url | relative_url }}"><small>上一篇</small>{{ page.previous.title | escape }}</a>
-      {% endif %}
-      {% if page.next %}
-        <a href="{{ page.next.url | relative_url }}"><small>下一篇</small>{{ page.next.title | escape }}</a>
-      {% endif %}
-    </nav>
+    <div class="frame essay-more">
+      {% include editorial-title-line.html label='继续阅读' %}
+      <nav class="essay-neighbors" aria-label="相邻文章">
+        {% if page.previous %}
+          <a href="{{ page.previous.url | relative_url }}">{% include editorial-cover.html entry=page.previous %}<span><small>上一篇</small>{{ page.previous.title | escape }}</span></a>
+        {% endif %}
+        {% if page.next %}
+          <a href="{{ page.next.url | relative_url }}">{% include editorial-cover.html entry=page.next %}<span><small>下一篇</small>{{ page.next.title | escape }}</span></a>
+        {% endif %}
+      </nav>
+    </div>
   {% endif %}
 </article>

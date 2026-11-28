@@ -1,5 +1,8 @@
 - label: 首页
   url: /
+  number: '00'
+- label: 关于
+  url: /about/
   number: '01'
 - label: 归档
   url: /archive/
@@ -10,6 +13,6 @@
 - label: 实验室
   url: /lab/
   number: '04'
-- label: 关于
-  url: /about/
+- label: 搜索
+  url: /search/
   number: '05'

@@ -1,12 +1,34 @@
 ---
-layout: editorial-page
+layout: editorial
 title: 文章归档
-eyebrow: ARCHIVE
 ---
-{% assign by_year = site.posts | group_by_exp: 'entry', "entry.date | date: '%Y'" %}
-{% for group in by_year %}
-  <section class="archive-year" aria-labelledby="year-{{ group.name }}">
-    <div class="section-heading"><h2 id="year-{{ group.name }}">{{ group.name }}</h2><span class="eyebrow">{{ group.items.size }} 篇</span></div>
-    {% include editorial-post-list.html posts=group.items %}
-  </section>
-{% endfor %}
+<header class="index-hero">
+  <div class="frame">
+    {% include editorial-title-line.html label='索引' note='文章归档' %}
+    <h1 class="film-heading">文章归档</h1>
+    <div class="index-notes">
+      <p>船舶检验、技术规范与海事法规研究。</p>
+      <a href="{{ '/categories/' | relative_url }}">按分类浏览</a>
+    </div>
+    {% assign latest = site.posts.first %}
+    <p class="index-dates"><span>{{ site.posts.size }} 篇文章</span>{% if latest %}<span>更新于 {{ latest.date | date: '%d.%m.%Y' }}</span>{% endif %}</p>
+  </div>
+</header>
+<div class="frame index-body">
+  <nav class="category-tabs" aria-label="文章分类">
+    <a aria-current="page" href="{{ '/archive/' | relative_url }}">全部 <span>{{ site.posts.size }}</span></a>
+    {% assign topics = site.categories | sort %}
+    {% for category in topics %}
+      {% assign name = category[0] %}
+      {% assign path = name | slugify: 'default' | prepend: '/categories/' | append: '/' %}
+      <a href="{{ path | relative_url }}">{{ name | escape }} <span>{{ category[1].size }}</span></a>
+    {% endfor %}
+  </nav>
+  {% assign by_year = site.posts | group_by_exp: 'entry', "entry.date | date: '%Y'" %}
+  {% for group in by_year %}
+    <section class="archive-year" aria-labelledby="year-{{ group.name }}">
+      <h2 id="year-{{ group.name }}">{{ group.name }}</h2>
+      {% include editorial-post-list.html posts=group.items %}
+    </section>
+  {% endfor %}
+</div>
