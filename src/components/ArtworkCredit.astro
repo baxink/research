@@ -7,9 +7,9 @@ interface Props {
 const { art } = Astro.props;
 ---
 {art.source ? (
-  <p class="art-credit">
-    <a href={art.source}>{art.credit ?? art.alt}</a>
-    {art.license && <> · <a href={art.license}>CC BY 4.0</a></>}
-    {' · 裁剪与灰度处理'}
+  <p class="text-muted-foreground mt-3 text-sm">
+    分享题图来自 <a class="hover:text-accent underline decoration-dashed underline-offset-4" href={art.source}>{art.credit ?? art.alt}</a>
+    {art.license && <> · <a class="hover:text-accent underline decoration-dashed underline-offset-4" href={art.license}>CC BY 4.0</a></>}
+    {' · 裁剪'}
   </p>
-) : art.caption && <p class="art-credit">{art.caption}</p>}
+) : art.caption && <p class="text-muted-foreground mt-3 text-sm">{art.caption}</p>}

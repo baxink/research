@@ -1,13 +1,19 @@
 ---
+import IconHash from '../../assets/icons/IconHash.svg';
 import IndexLayout from '../../layouts/IndexLayout.astro';
 import { categoryPath, getPosts, groupByCategory } from '../../lib/posts';
 
 const categories = groupByCategory(await getPosts());
 ---
 <IndexLayout title="分类">
-  <ul class="category-index">
+  <ul class="flex flex-wrap gap-x-5 gap-y-3">
     {categories.map(([name, entries]) => (
-      <li><a class="topic" href={categoryPath(name)}>{name}</a><span>{entries.length} 篇</span></li>
+      <li>
+        <a class="hover:text-accent flex items-center gap-1 border-b border-dashed" href={categoryPath(name)}>
+          <IconHash class="size-4" aria-hidden="true" />{name}
+          <span class="text-muted-foreground text-sm">({entries.length})</span>
+        </a>
+      </li>
     ))}
   </ul>
 </IndexLayout>
