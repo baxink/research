@@ -1,0 +1,36 @@
+---
+import { navigation, site } from '../lib/site';
+
+interface Props {
+  article: boolean;
+}
+const { article } = Astro.props;
+const currentPath = decodeURI(Astro.url.pathname);
+
+function active(url: string) {
+  if (currentPath === url) return 'page';
+  if (url !== '/' && currentPath.startsWith(url)) return 'location';
+}
+---
+
+<header class="site-header">
+  <a class="masthead" href="/" aria-current={active('/')}>
+    <span class="masthead-mark" aria-hidden="true">S</span>
+    <span class="masthead-name">{site.title}</span>
+  </a>
+  <nav class="site-nav" aria-label="主导航">
+    {navigation.slice(1).map(({ label, url }) => <a href={url} aria-current={active(url)}>{label}</a>)}
+  </nav>
+  <details class="site-index">
+    <summary>索引 <span aria-hidden="true"></span></summary>
+    <nav class="menu-panel" aria-label="站点索引">
+      {navigation.map(({ label, url }) => <a href={url} aria-current={active(url)}>{label}</a>)}
+      <button class="theme-button" type="button" hidden>切换主题</button>
+    </nav>
+  </details>
+  {article && <span class="reading-progress" aria-hidden="true"></span>}
+</header>
+
+<script>
+  import '../scripts/chrome.js';
+</script>

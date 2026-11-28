@@ -1,0 +1,13 @@
+---
+import IndexLayout from '../../layouts/IndexLayout.astro';
+import { categoryPath, getPosts, groupByCategory } from '../../lib/posts';
+
+const categories = groupByCategory(await getPosts());
+---
+<IndexLayout title="分类">
+  <ul class="category-index">
+    {categories.map(([name, entries]) => (
+      <li><a class="topic" href={categoryPath(name)}>{name}</a><span>{entries.length} 篇</span></li>
+    ))}
+  </ul>
+</IndexLayout>
