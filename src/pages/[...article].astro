@@ -20,7 +20,9 @@ interface Props {
 }
 const { post, previous, next } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(post);
-const toc = post.data.toc ? headings.filter(({ depth }) => depth === 2 || depth === 3) : [];
+const toc = post.data.toc
+  ? headings.filter(({ depth, slug }) => (depth === 2 || depth === 3) && slug !== 'footnote-label')
+  : [];
 const published = post.data.date.toISOString();
 const art = postArtwork(post);
 const [category] = post.data.categories;
