@@ -19,9 +19,6 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: false
 
-env:
-  ASTRO_TELEMETRY_DISABLED: '1'
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,28 +26,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          fetch-depth: 0
           persist-credentials: false
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
         with:
-          node-version: '24'
-          cache: npm
+          bundler-cache: true
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build Astro site
-        run: npm run build
+      - name: Build Jekyll site
+        run: bundle exec jekyll build --destination _site
+        env:
+          JEKYLL_ENV: production
 
       - name: Check internal links and assets
-        run: npm run check:links
+        run: bundle exec htmlproofer _site --disable-external
 
       - name: Upload artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: '_site'
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

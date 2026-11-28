@@ -1,0 +1,13 @@
+---
+layout: editorial-page
+---
+{% assign topics = site.categories | sort %}
+<ul class="category-index">
+  {% for category in topics %}
+    {% assign topic_name = category[0] %}
+    <li>
+      {% include editorial-topic.html topic=topic_name %}
+      <span>{{ category[1].size }} 篇</span>
+    </li>
+  {% endfor %}
+</ul>
