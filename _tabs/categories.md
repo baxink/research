@@ -1,6 +1,6 @@
 ---
-title: Categories
+title: 分类
 layout: categories
 permalink: /categories/
-icon: fas fa-stream
+eyebrow: SUBJECT INDEX
 ---

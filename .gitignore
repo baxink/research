@@ -11,3 +11,8 @@
 # 不推送的临时文件
 *.tmp
 *.draft
+
+# Jekyll 本地输出
+/_site/
+/.jekyll-cache/
+/.bundle/

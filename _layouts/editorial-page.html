@@ -1,0 +1,9 @@
+---
+layout: editorial
+---
+<header class="page-heading">
+  {% if page.eyebrow %}<p class="eyebrow" lang="en">{{ page.eyebrow | escape }}</p>{% endif %}
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+</header>
+{{ content }}

@@ -1,0 +1,27 @@
+---
+layout: editorial-page
+title: 实验室
+eyebrow: LAB
+description: 用交互索引浏览技术文章里的分析框架。
+---
+{% assign tug_article = site.posts | where: 'slug', 'autonomous-electric-tug-risk-assessment' | first %}
+{% if tug_article %}
+  {% assign tug_url = tug_article.url | relative_url %}
+  <section class="lab-notebook" aria-labelledby="lab-title">
+    <div class="section-heading"><h2 id="lab-title">自主航行拖轮的风险评估范围</h2></div>
+    <div class="lab-topics">
+      <details open name="risk-scope">
+        <summary>动力系统</summary>
+        <div><p>连接电池、配电和推进设备故障与航行任务的后果。</p><a class="text-link" href="{{ tug_url }}#1-动力故障对航行任务的影响">查看动力故障分析</a></div>
+      </details>
+      <details name="risk-scope">
+        <summary>自主航行</summary>
+        <div><p>沿感知、决策和执行链路查看控制指令、反馈与人工接管。</p><a class="text-link" href="{{ tug_url }}#2-分析控制指令反馈与接管">查看自主航行分析</a></div>
+      </details>
+      <details name="risk-scope">
+        <summary>对外影响</summary>
+        <div><p>查看本船故障对他船和环境的影响及其在原评估范围内的覆盖情况。</p><a class="text-link" href="{{ tug_url }}#2-方法选择与报告不足">查看评估覆盖范围</a></div>
+      </details>
+    </div>
+  </section>
+{% endif %}

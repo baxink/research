@@ -1,0 +1,12 @@
+---
+layout: editorial-page
+title: 文章归档
+eyebrow: ARCHIVE
+---
+{% assign by_year = site.posts | group_by_exp: 'entry', "entry.date | date: '%Y'" %}
+{% for group in by_year %}
+  <section class="archive-year" aria-labelledby="year-{{ group.name }}">
+    <div class="section-heading"><h2 id="year-{{ group.name }}">{{ group.name }}</h2><span class="eyebrow">{{ group.items.size }} 篇</span></div>
+    {% include editorial-post-list.html posts=group.items %}
+  </section>
+{% endfor %}

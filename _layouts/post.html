@@ -1,0 +1,48 @@
+---
+layout: editorial
+---
+<article class="essay">
+  <header class="essay-heading">
+    <a class="text-link archive-link" href="{{ '/archive/' | relative_url }}">文章归档</a>
+    <div class="essay-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+      {% for topic in page.categories %}{% include editorial-topic.html topic=topic %}{% endfor %}
+      {% if page.stability %}<span class="stability">{{ page.stability | escape }}</span>{% endif %}
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="essay-deck">{{ page.description | escape }}</p>{% endif %}
+  </header>
+
+  {% if page.cover and page.cover.src and page.cover.alt %}
+    <figure class="photo-plate essay-cover">
+      <div class="photo-media">
+        <img src="{{ page.cover.src | relative_url }}" alt="{{ page.cover.alt | escape }}" decoding="async"
+          {% if page.cover.width and page.cover.height %}width="{{ page.cover.width }}" height="{{ page.cover.height }}"{% endif %}>
+      </div>
+      {% if page.cover.caption %}<figcaption>{{ page.cover.caption | escape }}</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+
+  <div class="essay-grid">
+    <div class="prose" id="article-body">{{ content }}</div>
+    {% if page.toc != false %}
+      <aside class="essay-aside" data-toc hidden>
+        <nav aria-label="文章目录">
+          <p class="eyebrow">本文目录</p>
+          <ol></ol>
+        </nav>
+      </aside>
+    {% endif %}
+  </div>
+
+  {% if page.next or page.previous %}
+    <nav class="essay-neighbors" aria-label="相邻文章">
+      {% if page.previous %}
+        <a href="{{ page.previous.url | relative_url }}"><small>上一篇</small>{{ page.previous.title | escape }}</a>
+      {% endif %}
+      {% if page.next %}
+        <a href="{{ page.next.url | relative_url }}"><small>下一篇</small>{{ page.next.title | escape }}</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+</article>
