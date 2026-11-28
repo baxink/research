@@ -16,3 +16,8 @@
 /_site/
 /.jekyll-cache/
 /.bundle/
+
+# Astro / npm
+/node_modules/
+/dist/
+/.astro/

@@ -1,0 +1,89 @@
+---
+import { render } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ArtworkImage from '../components/ArtworkImage.astro';
+import ArtworkCredit from '../components/ArtworkCredit.astro';
+import { categoryPath, formatDate, getPosts, postArtwork, postPath, postRoute, type Post } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, index) => ({
+    params: { article: postRoute(post) },
+    props: { post, previous: posts[index + 1], next: posts[index - 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  previous?: Post;
+  next?: Post;
+}
+const { post, previous, next } = Astro.props;
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
+const toc = post.data.toc ? headings.filter(({ depth }) => depth === 2 || depth === 3) : [];
+const published = post.data.date.toISOString();
+const art = postArtwork(post);
+const [category] = post.data.categories;
+const readingMinutes = Math.max(1, Math.ceil((remarkPluginFrontmatter?.searchText?.length ?? 0) / 380));
+const neighbors = [{ entry: previous, label: '上一篇' }, { entry: next, label: '下一篇' }];
+---
+<SiteLayout title={post.data.title} description={post.data.description} article image={art?.src} {published}>
+  <article class="essay">
+    <header class:list={['essay-hero', { 'essay-hero--plain': !art }]}>
+      {art && <ArtworkImage {art} />}
+      <div class="frame essay-heading">
+        <div class="essay-meta">
+          <a class="topic" href={category ? categoryPath(category) : '/archive/'}>{category ?? '文章归档'}</a>
+          <time datetime={published}>{formatDate(post.data.date)}</time>
+          {post.data.stability && <span>{post.data.stability}</span>}
+          <span>约 {readingMinutes} 分钟阅读</span>
+        </div>
+        <div class="essay-headline">
+          <h1>{post.data.title}</h1>
+          {post.data.description && <p class="essay-deck">{post.data.description}</p>}
+        </div>
+      </div>
+    </header>
+
+    <div class="frame essay-grid">
+      {toc.length > 0 && (
+        <aside class="essay-aside">
+          <details open data-article-toc>
+            <summary>本文目录</summary>
+            <nav aria-label="文章目录">
+              <ol>
+                {toc.map(({ depth, slug, text }) => (
+                  <li data-level={depth}><a href={`#${encodeURIComponent(slug)}`}>{text}</a></li>
+                ))}
+              </ol>
+            </nav>
+          </details>
+        </aside>
+      )}
+      <div class="prose" id="article-body"><Content /></div>
+      {art && <ArtworkCredit {art} />}
+    </div>
+
+    {(previous || next) && (
+      <div class="frame essay-more">
+        <nav class="essay-neighbors" aria-label="相邻文章">
+          {neighbors.map(({ entry, label }) => {
+            if (!entry) return;
+            const thumbnail = postArtwork(entry);
+            return (
+              <a href={postPath(entry)}>
+                {thumbnail && <ArtworkImage art={thumbnail} thumbnail />}
+                <span><small>{label}</small>{entry.data.title}</span>
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    )}
+  </article>
+</SiteLayout>
+
+<script>
+  const toc = document.querySelector<HTMLDetailsElement>('[data-article-toc]');
+  if (toc && matchMedia('(max-width: 900px)').matches) toc.open = false;
+</script>

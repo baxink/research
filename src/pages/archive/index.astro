@@ -1,0 +1,33 @@
+---
+import IndexLayout from '../../layouts/IndexLayout.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { categoryPath, dateKey, formatDate, getPosts, groupByCategory, type Post } from '../../lib/posts';
+
+const posts = await getPosts();
+const categories = groupByCategory(posts);
+const latest = posts[0];
+const years = new Map<string, Post[]>();
+
+for (const post of posts) {
+  const year = dateKey(post.data.date).slice(0, 4);
+  const entries = years.get(year) ?? [];
+  entries.push(post);
+  years.set(year, entries);
+}
+---
+<IndexLayout title="文章归档">
+  <p class="index-dates" slot="metadata">
+    <span>{posts.length} 篇文章</span>
+    {latest && <span>更新于 {formatDate(latest.data.date)}</span>}
+  </p>
+  <nav class="category-tabs" aria-label="文章分类">
+    <a aria-current="page" href="/archive/">全部 <span>{posts.length}</span></a>
+    {categories.map(([name, entries]) => <a href={categoryPath(name)}>{name} <span>{entries.length}</span></a>)}
+  </nav>
+  {[...years].map(([year, entries]) => (
+    <section class="archive-year" aria-labelledby={`year-${year}`}>
+      <h2 id={`year-${year}`}>{year}</h2>
+      <ArticleList posts={entries} />
+    </section>
+  ))}
+</IndexLayout>

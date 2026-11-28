@@ -1,0 +1,21 @@
+---
+import SiteLayout from './SiteLayout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title, description, noindex } = Astro.props;
+---
+
+<SiteLayout {title} {description} {noindex}>
+  <header class="index-hero">
+    <div class="frame">
+      <h1 class="page-title">{title}</h1>
+      {description && <p class="index-description">{description}</p>}
+      <slot name="metadata" />
+    </div>
+  </header>
+  <div class="frame index-body"><slot /></div>
+</SiteLayout>

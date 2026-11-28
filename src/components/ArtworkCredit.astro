@@ -1,0 +1,15 @@
+---
+import type { Artwork } from '../lib/artwork';
+
+interface Props {
+  art: Artwork;
+}
+const { art } = Astro.props;
+---
+{art.source ? (
+  <p class="art-credit">
+    <a href={art.source}>{art.credit ?? art.alt}</a>
+    {art.license && <> · <a href={art.license}>CC BY 4.0</a></>}
+    {' · 裁剪与灰度处理'}
+  </p>
+) : art.caption && <p class="art-credit">{art.caption}</p>}
