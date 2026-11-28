@@ -1,7 +1,10 @@
 ---
+import IconGitHub from '../assets/icons/IconGitHub.svg';
+import IconRss from '../assets/icons/IconRss.svg';
 import SiteHeader from '../components/SiteHeader.astro';
 import { site } from '../lib/site';
-import '../styles/editorial.css';
+import '@fontsource-variable/google-sans-code/wght.css';
+import '../styles/global.css';
 
 interface Props {
   title?: string;
@@ -39,23 +42,30 @@ const canonical = new URL(Astro.url.pathname === '/index.html' ? '/' : Astro.url
   <link rel="icon" href={site.avatar} type="image/png" />
   <link rel="alternate" type="application/atom+xml" title={site.title} href="/feed.xml" />
   <script is:inline>
+    let color = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     try {
-      const color = localStorage.getItem('sukha-color');
-      if (color === 'light' || color === 'dark') document.documentElement.dataset.color = color;
+      const preferred = localStorage.getItem('sukha-color');
+      if (preferred === 'light' || preferred === 'dark') color = preferred;
     } catch {}
+    document.documentElement.dataset.theme = color;
   </script>
 </head>
-<body>
-  <a class="skip-link" href="#main">跳至正文</a>
-  <SiteHeader article={article} />
-  <main id="main" tabindex="-1"><slot /></main>
-  <footer class="site-footer">
-    <div class="frame footer-inner">
+<body class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col">
+  <a class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-30 focus:bg-background focus:p-2" href="#main">跳至正文</a>
+  <SiteHeader />
+  {article && <span class="reading-progress bg-accent pointer-events-none fixed inset-x-0 top-0 z-20 h-0.5 origin-left scale-x-(--read)" style="--read: 0" aria-hidden="true"></span>}
+  <main id="main" class="app-layout flex-1" tabindex="-1"><slot /></main>
+  <footer class="app-layout mt-8">
+    <div class="text-muted-foreground flex flex-wrap items-center justify-between gap-2 border-t py-5 text-sm">
       <p>{site.title}</p>
-      <nav aria-label="站点与订阅">
-        <a href="/about/">关于</a>
-        <a href="/feed.xml">RSS</a>
-        <a href={site.github}>GitHub</a>
+      <nav class="flex items-center gap-4" aria-label="站点与订阅">
+        <a href="/lab/" class="hover:text-accent">实验室</a>
+        <a href="/feed.xml" class="hover:text-accent" aria-label="RSS 订阅" title="RSS 订阅">
+          <IconRss class="size-5" aria-hidden="true" />
+        </a>
+        <a href={site.github} class="hover:text-accent" aria-label="GitHub" title="GitHub">
+          <IconGitHub class="size-5" aria-hidden="true" />
+        </a>
       </nav>
     </div>
   </footer>

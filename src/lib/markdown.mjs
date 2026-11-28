@@ -8,7 +8,19 @@ export function rehypeEditorial() {
 
     function collect(node) {
       if (node.type === 'element') elements.push(node);
-      node.children?.forEach(collect);
+      if (!node.children) return;
+
+      node.children = node.children.map((child) => {
+        collect(child);
+        if (child.type !== 'element' || child.tagName !== 'table') return child;
+
+        return {
+          type: 'element',
+          tagName: 'div',
+          properties: { className: ['table-wrapper'], tabIndex: 0, role: 'region', ariaLabel: '表格，可横向滚动' },
+          children: [child],
+        };
+      });
     }
 
     collect(tree);

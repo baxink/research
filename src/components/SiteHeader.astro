@@ -1,34 +1,61 @@
 ---
-import { navigation, site } from '../lib/site';
+import IconMenuDeep from '../assets/icons/IconMenuDeep.svg';
+import IconMoon from '../assets/icons/IconMoon.svg';
+import IconSearch from '../assets/icons/IconSearch.svg';
+import IconSunHigh from '../assets/icons/IconSunHigh.svg';
+import IconX from '../assets/icons/IconX.svg';
+import { site } from '../lib/site';
 
-interface Props {
-  article: boolean;
-}
-const { article } = Astro.props;
-const currentPath = decodeURI(Astro.url.pathname);
-
-function active(url: string) {
-  if (currentPath === url) return 'page';
-  if (url !== '/' && currentPath.startsWith(url)) return 'location';
-}
+const current = decodeURI(Astro.url.pathname);
+const links = [
+  { label: '归档', href: '/archive/' },
+  { label: '分类', href: '/categories/' },
+  { label: '关于', href: '/about/' },
+];
 ---
+<header class="app-layout">
+  <div class="flex min-h-16 items-center justify-between gap-3 border-b py-3 sm:min-h-20 sm:py-5">
+    <a href="/" class="text-xl font-semibold whitespace-nowrap hover:text-accent sm:text-2xl" aria-current={current === '/' ? 'page' : undefined}>
+      {site.title}
+    </a>
 
-<header class="site-header">
-  <a class="masthead" href="/" aria-current={active('/')}>
-    <span class="masthead-mark" aria-hidden="true">S</span>
-    <span class="masthead-name">{site.title}</span>
-  </a>
-  <nav class="site-nav" aria-label="主导航">
-    {navigation.slice(1).map(({ label, url }) => <a href={url} aria-current={active(url)}>{label}</a>)}
-  </nav>
-  <details class="site-index">
-    <summary>索引 <span aria-hidden="true"></span></summary>
-    <nav class="menu-panel" aria-label="站点索引">
-      {navigation.map(({ label, url }) => <a href={url} aria-current={active(url)}>{label}</a>)}
-      <button class="theme-button" type="button" hidden>切换主题</button>
-    </nav>
-  </details>
-  {article && <span class="reading-progress" aria-hidden="true"></span>}
+    <div class="flex items-center gap-2 sm:gap-4">
+      <nav class="hidden items-center gap-5 text-sm font-medium sm:flex" aria-label="主导航">
+        {links.map(({ href, label }) => (
+          <a href={href} aria-current={current === href ? 'page' : current.startsWith(href) ? 'location' : undefined}
+            class:list={['hover:text-accent', { 'active-nav': current.startsWith(href) }]}>
+            {label}
+          </a>
+        ))}
+      </nav>
+
+      <a href="/search/" aria-label="搜索" title="搜索" aria-current={current === '/search/' ? 'page' : undefined}
+        class:list={['inline-flex size-9 items-center justify-center hover:text-accent', { 'text-accent': current === '/search/' }]}>
+        <IconSearch class="size-5" aria-hidden="true" />
+      </a>
+
+      <button class="theme-button inline-flex size-9 items-center justify-center hover:text-accent" aria-label="切换主题" type="button" hidden>
+        <IconMoon class="size-5 dark:hidden" aria-hidden="true" />
+        <IconSunHigh class="hidden size-5 dark:block" aria-hidden="true" />
+      </button>
+
+      <details class="site-index group/menu relative sm:hidden">
+        <summary class="flex size-9 cursor-pointer list-none items-center justify-center hover:text-accent [&::-webkit-details-marker]:hidden" aria-label="主菜单">
+          <IconMenuDeep class="size-5 group-open/menu:hidden" aria-hidden="true" />
+          <IconX class="hidden size-5 group-open/menu:block" aria-hidden="true" />
+        </summary>
+        <nav class="absolute end-0 top-full z-10 mt-2 grid min-w-28 gap-1 rounded-sm border bg-background p-1.5 text-sm" aria-label="主导航">
+          {links.map(({ href, label }) => (
+            <a href={href} aria-current={current === href ? 'page' : current.startsWith(href) ? 'location' : undefined}
+              class="block px-3 py-2 hover:bg-muted hover:text-accent">
+              {label}
+            </a>
+          ))}
+          <a href="/lab/" class="block px-3 py-2 hover:bg-muted hover:text-accent">实验室</a>
+        </nav>
+      </details>
+    </div>
+  </div>
 </header>
 
 <script>

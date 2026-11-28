@@ -10,12 +10,15 @@ const { title, description, noindex } = Astro.props;
 ---
 
 <SiteLayout {title} {description} {noindex}>
-  <header class="index-hero">
-    <div class="frame">
-      <h1 class="page-title">{title}</h1>
-      {description && <p class="index-description">{description}</p>}
-      <slot name="metadata" />
-    </div>
+  <header class="pt-6 sm:pt-8">
+    <nav aria-label="面包屑" class="text-muted-foreground mb-1 text-sm">
+      <a href="/" class="hover:text-accent">首页</a>
+      <span class="mx-1" aria-hidden="true">»</span>
+      <span aria-current="page">{title}</span>
+    </nav>
+    <h1 class="text-2xl font-semibold sm:text-3xl">{title}</h1>
+    {description && <p class="text-muted-foreground mt-2 italic">{description}</p>}
+    <slot name="metadata" />
   </header>
-  <div class="frame index-body"><slot /></div>
+  <div class="mt-5 mb-6"><slot /></div>
 </SiteLayout>

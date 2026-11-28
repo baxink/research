@@ -18,9 +18,9 @@ interface Props {
 const { title, posts } = Astro.props;
 ---
 <IndexLayout {title}>
-  <p class="index-dates" slot="metadata">
+  <p class="text-muted-foreground mt-2 flex flex-wrap gap-3 text-sm" slot="metadata">
     <span>{posts.length} 篇文章</span>
-    <a href="/categories/">全部分类</a>
+    <a class="text-accent underline decoration-dashed underline-offset-4" href="/categories/">全部分类</a>
   </p>
   <ArticleList {posts} heading="h2" />
 </IndexLayout>

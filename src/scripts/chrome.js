@@ -31,25 +31,34 @@ document.addEventListener('keydown', (event) => {
 const themeButton = document.querySelector('.theme-button');
 const documentRoot = document.documentElement;
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+let storedTheme;
+try {
+  storedTheme = localStorage.getItem('sukha-color');
+} catch {}
 
-function updateThemeButton() {
-  const dark = documentRoot.dataset.color
-    ? documentRoot.dataset.color === 'dark'
-    : prefersDark.matches;
-
-  themeButton.textContent = dark ? '浅色' : '深色';
-  themeButton.setAttribute('aria-label', dark ? '切换为浅色主题' : '切换为深色主题');
-  return dark;
+function syncThemeButton() {
+  const dark = documentRoot.dataset.theme === 'dark';
+  const label = dark ? '切换为浅色主题' : '切换为深色主题';
+  themeButton.setAttribute('aria-label', label);
+  themeButton.title = label;
 }
 
 themeButton.addEventListener('click', () => {
-  const next = updateThemeButton() ? 'light' : 'dark';
-  documentRoot.dataset.color = next;
+  storedTheme = documentRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+  documentRoot.dataset.theme = storedTheme;
+
   try {
-    localStorage.setItem('sukha-color', next);
+    localStorage.setItem('sukha-color', storedTheme);
   } catch {}
-  updateThemeButton();
+
+  syncThemeButton();
 });
-prefersDark.addEventListener('change', updateThemeButton);
-updateThemeButton();
+
+prefersDark.addEventListener('change', ({ matches }) => {
+  if (storedTheme === 'light' || storedTheme === 'dark') return;
+  documentRoot.dataset.theme = matches ? 'dark' : 'light';
+  syncThemeButton();
+});
+
+syncThemeButton();
 themeButton.hidden = false;

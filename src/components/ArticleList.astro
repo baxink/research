@@ -1,6 +1,6 @@
 ---
-import ArtworkImage from './ArtworkImage.astro';
-import { categoryPath, formatDate, postArtwork, postPath, type Post } from '../lib/posts';
+import PostDate from './PostDate.astro';
+import { categoryPath, postPath, type Post } from '../lib/posts';
 
 interface Props {
   posts: Post[];
@@ -8,24 +8,23 @@ interface Props {
 }
 const { posts, heading: Heading = 'h3' } = Astro.props;
 ---
+
 <ul class="article-list">
-  {posts.map((post) => {
-    const art = postArtwork(post);
-    return (
-      <li class="article-row">
-        {art && <ArtworkImage {art} thumbnail />}
-        <div class="article-summary">
-          <Heading><a href={postPath(post)}>{post.data.title}</a></Heading>
-          {post.data.description && <p>{post.data.description}</p>}
-        </div>
-        <div class="article-topics">
-          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-          {post.data.categories.slice(0, 2).map((category) => (
-            <a class="topic" href={categoryPath(category)}>{category}</a>
-          ))}
-          {post.data.stability && <span>{post.data.stability}</span>}
-        </div>
-      </li>
-    );
-  })}
+  {posts.map((post) => (
+    <li class="article-row my-5">
+      <Heading class="text-lg font-medium">
+        <a href={postPath(post)} class="text-accent decoration-dashed underline-offset-4 hover:underline">
+          {post.data.title}
+        </a>
+      </Heading>
+      <div class="text-muted-foreground my-0.5 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm">
+        <PostDate date={post.data.date} />
+        {post.data.categories.slice(0, 2).map((category) => (
+          <a class="hover:text-accent decoration-dashed underline-offset-4 hover:underline" href={categoryPath(category)}>{category}</a>
+        ))}
+        {post.data.stability && <span>{post.data.stability}</span>}
+      </div>
+      {post.data.description && <p>{post.data.description}</p>}
+    </li>
+  ))}
 </ul>
