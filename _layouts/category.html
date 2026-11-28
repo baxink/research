@@ -4,7 +4,7 @@ layout: editorial
 <header class="index-hero">
   <div class="frame">
     {% include editorial-title-line.html label='分类' note=page.title %}
-    <h1 class="film-heading">{{ page.title | escape }}</h1>
+    <h1 class="page-title">{{ page.title | escape }}</h1>
     <div class="index-notes">
       <p>{{ page.posts.size }} 篇文章</p>
       <a href="{{ '/categories/' | relative_url }}">全部分类</a>
