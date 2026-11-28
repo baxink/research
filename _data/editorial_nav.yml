@@ -1,0 +1,15 @@
+- label: 首页
+  url: /
+  number: '01'
+- label: 归档
+  url: /archive/
+  number: '02'
+- label: 分类
+  url: /categories/
+  number: '03'
+- label: 实验室
+  url: /lab/
+  number: '04'
+- label: 关于
+  url: /about/
+  number: '05'

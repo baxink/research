@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'zh-CN' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  {% seo %}
+  <link rel="icon" href="{{ site.avatar | relative_url }}" type="image/png">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}">
+  <script>
+    try {
+      const color = localStorage.getItem('sukha-color');
+      if (color === 'light' || color === 'dark') document.documentElement.dataset.color = color;
+    } catch {}
+  </script>
+  <script src="{{ '/assets/js/editorial.js' | relative_url }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  {% assign current_path = page.url | remove_first: "index.html" %}
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="masthead" href="{{ '/' | relative_url }}">
+        <span class="masthead-mark" aria-hidden="true"></span>
+        <span class="masthead-name">{{ site.title | escape }}</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        {% for item in site.data.editorial_nav %}
+          {% assign active = false %}
+          {% if current_path == item.url %}
+            {% assign active = true %}
+          {% elsif item.url == '/categories/' and page.type == 'category' %}
+            {% assign active = true %}
+          {% endif %}
+          <a href="{{ item.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>
+            <span class="nav-number" aria-hidden="true">{{ item.number }}</span>{{ item.label }}
+          </a>
+        {% endfor %}
+      </nav>
+      <div class="site-tools">
+        <a class="utility-link" href="{{ '/search/' | relative_url }}"{% if current_path == '/search/' %} aria-current="page"{% endif %}>搜索</a>
+        <button class="theme-button" type="button" hidden>切换主题</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="frame" tabindex="-1">{{ content }}</main>
+
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span>{{ site.title | escape }} <span class="footer-identity" lang="en">/ SUKHA</span></span>
+      <nav aria-label="站点链接">
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        <a href="https://github.com/{{ site.github.username }}">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

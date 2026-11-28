@@ -1,0 +1,15 @@
+<ul class="article-list">
+  {% for entry in include.posts %}
+    <li class="article-row">
+      <time class="article-date" datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: '%Y.%m.%d' }}</time>
+      <div class="article-summary">
+        <h3><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
+        {% if entry.description %}<p>{{ entry.description | escape }}</p>{% endif %}
+      </div>
+      <div class="article-topics">
+        {% for topic in entry.categories limit: 2 %}{% include editorial-topic.html topic=topic %}{% endfor %}
+        {% if entry.stability %}<span class="stability">{{ entry.stability | escape }}</span>{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>
