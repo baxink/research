@@ -1,13 +1,10 @@
 ---
-layout: editorial-page
+layout: archive
 ---
 {% assign topics = site.categories | sort %}
-<ul class="category-index">
+<ul>
   {% for category in topics %}
-    {% assign topic_name = category[0] %}
-    <li>
-      {% include editorial-topic.html topic=topic_name %}
-      <span>{{ category[1].size }} 篇</span>
-    </li>
+    {% assign category_url = category[0] | slugify: 'default' | prepend: '/categories/' | append: '/' %}
+    <li><a href="{{ category_url | relative_url }}">{{ category[0] | escape }}</a> · {{ category[1].size }} 篇</li>
   {% endfor %}
 </ul>
