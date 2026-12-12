@@ -1,9 +1,8 @@
 lang: zh-CN
-locale: zh-CN
 timezone: Asia/Shanghai
 
 title: 船舶技术笔记
-subtitle: 船舶检验与规范研究
+tagline: 船舶检验与规范研究
 description: >-
   记录船舶技术、检验规范与海事法规相关的学习笔记和研究文章。
 
@@ -18,28 +17,7 @@ social:
   links:
     - https://github.com/baxink
 
-theme: minimal-mistakes-jekyll
-minimal_mistakes_skin: default
-
-# Keep the Jekyll URLs used by the existing site.
-permalink: date
-
-plugins:
-  - jekyll-archives
-  - jekyll-feed
-  - jekyll-include-cache
-  - jekyll-paginate
-  - jekyll-sitemap
-
-category_archive:
-  type: jekyll-archives
-  path: /categories/
-
-footer:
-  links:
-    - label: GitHub
-      icon: fab fa-github
-      url: https://github.com/baxink
+theme: jekyll-theme-chirpy
 
 # 头像
 avatar: /assets/img/avatar.png
@@ -67,9 +45,6 @@ defaults:
       layout: post
       comments: false
       toc: true
-      toc_label: 本文目录
-      classes: wide
-      show_date: true
 
 include:
   - _pages
