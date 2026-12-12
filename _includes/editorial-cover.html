@@ -1,0 +1,6 @@
+{%- assign illustration = site.data.editorial_art[include.entry.artwork] -%}
+{%- if illustration -%}
+  <div class="thumbnail" style="--art-position: {{ illustration.position | default: '50% 50%' | escape }}">
+    <img src="{{ illustration.src | relative_url }}" alt="" loading="lazy" decoding="async">
+  </div>
+{%- endif -%}
