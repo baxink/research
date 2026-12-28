@@ -1,0 +1,65 @@
+sidebar:
+  logo:
+    avatar: '[config.avatar](/about/)'
+    title: '[config.title](/)'
+  menu:
+    post: '[文章](/)'
+    lab: '[实验室](/lab/)'
+    about: '[关于](/about/)'
+  widgets:
+    home: search, recent, harbour
+    blog_index: search, recent
+    others: search, recent
+    post: search, toc
+    page: search, recent
+article:
+  license: ''
+  share: []
+  category_color: {}
+  auto_cover: false
+  auto_banner: false
+  related_posts:
+    enable: false
+search:
+  service: local_search
+  local_search:
+    field: post
+    path: /search.json
+    content: true
+comments:
+  service: ''
+footer:
+  social: {}
+  sitemap: {}
+  content: '[GitHub](https://github.com/baxink) · [RSS](/feed.xml) · [Stellar](https://github.com/xaoxuu/hexo-theme-stellar)'
+plugins:
+  jquery: /assets/vendor/jquery.min.js
+  preload:
+    enable: false
+  lazyload:
+    enable: false
+  fancybox:
+    enable: false
+  swiper:
+    enable: false
+  heti:
+    enable: false
+  scrollreveal:
+    enable: false
+  copycode:
+    enable: false
+tag_plugins:
+  image:
+    parse_markdown: false
+style:
+  darkmode: false
+  animated_avatar:
+    animate: false
+  color:
+    background: '#f8f9fa'
+    block: 'hsl(212 8% 93%)'
+  font-size:
+    body: .9375rem
+default:
+  avatar: /assets/img/avatar.png
+  image: /assets/img/avatar.png

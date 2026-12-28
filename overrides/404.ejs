@@ -1,0 +1,14 @@
+<%
+page.menu_id = '404';
+page.layout = '404';
+page.header = 'auto';
+page.robots = 'none';
+page.title = '页面未找到';
+%>
+<article class="md-text error-page">
+  <h1>404</h1>
+  <p class="what"><strong>页面未找到</strong></p>
+  <p class="why">请返回首页，或查看文章归档。</p>
+  <a class="button" id="back" href="<%= url_for('/') %>">返回首页</a>
+  <p><a href="<%= url_for('/archive/') %>">文章归档</a></p>
+</article>

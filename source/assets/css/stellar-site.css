@@ -1,0 +1,45 @@
+/* Site-specific styling over Stellar's original layouts. */
+.sidebar-artwork { margin: 1.25rem 0 0; }
+.sidebar-artwork img { width: 100%; aspect-ratio: 1.95; object-fit: cover; object-position: 38% 51%; filter: grayscale(1); border-radius: 6px; display: block; }
+.sidebar-artwork figcaption { color: #65788b; font-size: .72rem; line-height: 1.6; margin-top: .35rem; word-break: normal; overflow-wrap: break-word; text-align: left; }
+.sidebar-artwork a { color: inherit; }
+.article-deck { margin: 1rem 0 2.8rem; }
+.article-artwork { margin: 2rem 0; }
+.article-artwork img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+.article-artwork figcaption { color: #667789; font-size: .84rem; line-height: 1.6; margin-top: .5rem; }
+.footnote-ref a { text-decoration: none; }
+.footnotes { font-size: .9em; overflow-wrap: anywhere; }
+.post-list .post-card .post-title { font-weight: 650; }
+.search-form .search-input { padding-right: 4em; }
+.search-page-link { color: var(--text-p2); font-size: .68rem; position: absolute; top: 50%; right: .25rem; transform: translateY(-50%); }
+.search-page-link:hover { color: var(--text-p0); }
+.error-page h1 { font-size: 4rem; }
+.bread-nav div[data-post-meta] { margin-top: 2px; }
+:root { --site-bg: #f8f9fa; }
+
+.widgets .widget-wrapper.recent .widget-header { color: var(--text-p2); }
+
+/* Keep narrow technical checklists readable without horizontal scrolling. */
+@media (max-width: 620px) {
+  .md-text.content.post table:not([class]) {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .md-text.content.post table:not([class]) tr {
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .md-text.content.post table:not([class]) :is(td, th) {
+    padding: .45em .5em;
+  }
+
+  .md-text.content.post table:not([class]) :is(td, th):first-child,
+  .md-text.content.post table:not([class]) :is(td, th):last-child {
+    width: 4em;
+    white-space: nowrap;
+  }
+}

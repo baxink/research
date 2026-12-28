@@ -1,0 +1,27 @@
+<%
+if (page.menu_id == undefined) page.menu_id = 'post';
+if (page.header == undefined) page.header = 'auto';
+const art = site.data.editorial_art && site.data.editorial_art[page.artwork];
+%>
+<%- partial('_partial/main/navbar/breadcrumb') %>
+<article class="md-text content post">
+  <h1 class="article-title"<% if (page.title_id) { %> id="<%= page.title_id %>"<% } %>><span><%= page.h1 || page.title %></span></h1>
+  <% if (page.description) { %>
+    <p class="article-deck"><%= page.description %></p>
+  <% } %>
+  <%- page.content %>
+  <% if (art) { %>
+    <figure class="article-artwork">
+      <img src="<%= url_for(art.src) %>" alt="<%= art.alt %>" decoding="async" loading="lazy">
+      <figcaption>
+        <a href="<%= art.source %>"><%= art.credit %></a>
+        <% if (art.license) { %> · <a href="<%= art.license %>">CC BY 4.0</a><% } %>
+        · 裁剪
+      </figcaption>
+    </figure>
+  <% } %>
+  <%- partial('_partial/main/article/article_footer') %>
+</article>
+<%- partial('_partial/main/article/read_next') %>
+<%- partial('_partial/main/article/related_posts') %>
+<%- partial('_partial/plugins/comments/layout') %>

@@ -1,0 +1,18 @@
+---
+layout: page
+title: 搜索
+menu_id: search
+sidebar: recent
+indexing: false
+---
+<link rel="stylesheet" href="/assets/css/legacy-pages.css">
+<section class="search-panel" data-search data-index="/search/index.json">
+  <div data-search-controls hidden>
+    <label for="site-search-query">文章关键词</label>
+    <input id="site-search-query" type="search" placeholder="例如 EMC、拖轮、检验" autocomplete="off">
+    <p class="search-state" role="status"></p>
+    <ul class="search-results"></ul>
+  </div>
+  <p data-search-fallback>可在<a href="/archive/">文章归档</a>浏览全部文章。</p>
+</section>
+<script src="/assets/js/search.js" defer></script>

@@ -29,24 +29,34 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          bundler-cache: true
+          node-version: '24'
+          cache: npm
 
-      - name: Build Jekyll site
-        run: bundle exec jekyll build --destination _site
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Hexo site
+        shell: bash
         env:
-          JEKYLL_ENV: production
+          FORCE_COLOR: '0'
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee "$RUNNER_TEMP/hexo-build.log"
+          if grep -Eq '(^|[[:space:]])(ERROR|FATAL)[[:space:]]' "$RUNNER_TEMP/hexo-build.log"; then
+            exit 1
+          fi
 
-      - name: Check internal links and assets
-        run: bundle exec htmlproofer _site --disable-external
+      - name: Check links, assets and site features
+        run: node tools/check-site.cjs
 
       - name: Upload artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: '_site'
+          path: 'public'
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

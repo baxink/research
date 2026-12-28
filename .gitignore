@@ -12,7 +12,7 @@
 *.tmp
 *.draft
 
-# Jekyll 本地输出
-/_site/
-/.jekyll-cache/
-/.bundle/
+# Hexo
+/node_modules/
+/public/
+/db.json
