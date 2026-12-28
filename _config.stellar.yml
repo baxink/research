@@ -4,7 +4,6 @@ sidebar:
     title: '[config.title](/)'
   menu:
     post: '[文章](/)'
-    lab: '[实验室](/lab/)'
     about: '[关于](/about/)'
   widgets:
     home: search, recent

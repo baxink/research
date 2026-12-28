@@ -12,6 +12,8 @@ pretty_urls:
   trailing_html: true
 source_dir: source
 public_dir: public
+skip_render:
+  - lab/index.html
 tag_dir: tags
 archive_dir: archive
 category_dir: categories

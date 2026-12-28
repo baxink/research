@@ -21,7 +21,7 @@ node tools/check-site.cjs
 npm run server
 ```
 
-静态站点生成到 `public/`，提交至 `main` 后由 GitHub Actions 构建、检查并部署。站点保留既有文章地址和 `/archive/`、`/categories/`、`/lab/`、`/about/`、`/search/`、`/feed.xml` 等入口。
+静态站点生成到 `public/`，提交至 `main` 后由 GitHub Actions 构建、检查并部署。站点保留既有文章地址和 `/archive/`、`/categories/`、`/about/`、`/search/`、`/feed.xml` 等入口，旧 `/lab/` 地址跳转至对应技术文章。
 
 ## 文章维护
 

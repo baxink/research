@@ -1,20 +1,4 @@
-/* Pages migrated from the previous site keep their native interactive controls. */
-.lab-topics details {
-  margin-block: 1rem;
-  padding: 1rem;
-  background: var(--block, transparent);
-  border-radius: 8px;
-}
-
-.lab-topics summary {
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.lab-topics details > div {
-  padding-inline-start: 1.25rem;
-}
-
+/* Standalone full-text search page controls. */
 .search-panel label {
   display: block;
   margin-bottom: .5rem;

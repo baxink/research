@@ -95,6 +95,7 @@ function checkLinks(files) {
       if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
         throw new Error('missing target');
       }
+      if (target === routeFile('/lab/')) throw new Error('link to retired lab page');
       if (url.hash && anchors.has(target)) {
         const fragment = decodeURIComponent(url.hash.slice(1));
         if (fragment.toLowerCase() !== 'top' && !anchors.get(target).has(fragment)) throw new Error('missing anchor');
@@ -131,7 +132,9 @@ function checkFeeds() {
     .map(tag => decodeURIComponent(new URL(tag.attributes.href, site).pathname));
   const sitemapLinks = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map(match => decodeURIComponent(new URL(decodeEntities(match[1]), site).pathname));
-  for (const route of [...feedLinks, ...sitemapLinks]) routeFile(route);
+  for (const route of [...feedLinks, ...sitemapLinks]) {
+    assert.notEqual(routeFile(route), routeFile('/lab/'), `Retired lab page is indexed in RSS or sitemap: ${route}`);
+  }
   for (const article of legacyPosts) {
     assert.ok(feedLinks.includes(article), `Feed is missing ${article}`);
     assert.ok(sitemapLinks.includes(article), `Sitemap is missing ${article}`);
@@ -147,21 +150,25 @@ function checkHomeNavigation() {
     const url = new URL(href, site);
     return url.origin === site.origin ? [url.pathname.replace(/\/$/, '') || '/'] : [];
   }));
-  for (const route of ['/archive', '/categories', '/about', '/lab', '/search', '/feed.xml']) {
+  for (const route of ['/archive', '/categories', '/about', '/search', '/feed.xml']) {
     assert.ok(routes.has(route), `Home navigation is missing ${route}`);
   }
+  const menu = tags.filter(tag => tag.name === 'a' && tag.attributes.class?.split(/\s+/).includes('nav-item'));
+  assert.deepEqual(menu.map(tag => tag.attributes.href), ['/', '/about/'], 'Sidebar must contain only posts and about');
 }
 
-function checkLab() {
+function checkLabRedirect() {
   const tags = htmlTags(fs.readFileSync(routeFile('/lab/'), 'utf8'));
-  const details = tags.filter(tag => tag.name === 'details' && tag.attributes.name === 'risk-scope');
-  assert.equal(details.length, 3, 'Lab should contain its three risk topics');
-  assert.ok(Object.hasOwn(details[0].attributes, 'open'), 'First lab topic must be open initially');
-  const links = tags.filter(tag => tag.name === 'a' && tag.attributes.href).map(tag => new URL(tag.attributes.href, site));
-  for (const id of ['1-动力故障对航行任务的影响', '2-分析控制指令反馈与接管', '2-方法选择与报告不足']) {
-    assert.ok(links.some(url => decodeURIComponent(url.pathname) === legacyPosts[3]
-      && decodeURIComponent(url.hash) === `#${id}`), `Missing lab link ${id}`);
-  }
+  const meta = tags.filter(tag => tag.name === 'meta');
+  const refresh = meta.find(tag => tag.attributes['http-equiv']?.toLowerCase() === 'refresh');
+  const target = refresh?.attributes.content?.match(/^0;\s*url=(.+)$/i)?.[1];
+  assert.ok(target, 'Retired lab page must redirect immediately');
+  assert.equal(new URL(target, site).href, new URL(legacyPosts[3], site).href, 'Wrong lab redirect target');
+  assert.ok(meta.some(tag => tag.attributes.name === 'robots'
+    && tag.attributes.content?.split(/\s*,\s*/).includes('noindex')), 'Retired lab page must have noindex');
+  assert.ok(tags.some(tag => tag.name === 'a' && tag.attributes.href
+    && new URL(tag.attributes.href, site).href === new URL(legacyPosts[3], site).href), 'Lab redirect must provide a fallback link');
+  assert.ok(!tags.some(tag => tag.name === 'details' || tag.name === 'nav'), 'Retired lab page must contain only a redirect');
 }
 
 function jsonAt(route) {
@@ -177,7 +184,7 @@ function checkSearchIndexes() {
     assert.match(entry.date, /^\d{4}\.\d{2}\.\d{2}$/);
     assert.ok(Array.isArray(entry.topics) && entry.topics.every(topic => typeof topic === 'string'));
     assert.ok(typeof entry.text === 'string' && entry.text.length > 0);
-    routeFile(entry.url);
+    assert.notEqual(routeFile(entry.url), routeFile('/lab/'), 'Retired lab page is indexed in full-text search');
     const route = decodeURIComponent(new URL(entry.url, site).pathname);
     assert.ok(!indexed.has(route), `Duplicate search result: ${route}`);
     indexed.set(route, entry);
@@ -193,7 +200,7 @@ function checkSearchIndexes() {
   const nativeEntries = jsonAt('/search.json');
   assert.ok(Array.isArray(nativeEntries));
   const nativeRoutes = new Set(nativeEntries.map(entry => {
-    routeFile(entry.path);
+    assert.notEqual(routeFile(entry.path), routeFile('/lab/'), 'Retired lab page is indexed in Stellar search');
     assert.ok(typeof entry.content === 'string' && entry.content.length > 0);
     return decodeURIComponent(new URL(entry.path, site).pathname);
   }));
@@ -270,9 +277,9 @@ async function main() {
   checkLinks(listFiles(output));
   checkFeeds();
   checkHomeNavigation();
-  checkLab();
+  checkLabRedirect();
   await checkSearchPage(checkSearchIndexes());
-  console.log('Legacy routes, lab links, RSS, sitemap and full-text search passed.');
+  console.log('Legacy routes, sidebar navigation, lab redirect, RSS, sitemap and full-text search passed.');
 }
 
 main().catch(error => {
