@@ -17,9 +17,7 @@ const legacyRoutes = [
   '/', '/about/', '/archive/', '/categories/', '/categories/emc/', '/categories/技术案例/',
   '/categories/检验规范/', '/lab/', '/search/', '/404.html', '/feed.xml', '/sitemap.xml',
   '/robots.txt', '/search/index.json', '/CNAME', '/assets/img/avatar.png',
-  '/assets/img/editorial/refuge.webp', '/assets/img/editorial/tug-engraving.webp',
-  '/assets/img/editorial/steam-packet.webp', '/assets/img/editorial/marine-engine.webp',
-  '/assets/img/editorial/dry-dock.webp', '/assets/img/editorial/harbor-tug-1440.webp',
+  '/assets/img/editorial/harbor-tug-1440.webp',
   '/assets/img/editorial/harbor-tug-800.webp', '/assets/fonts/archivo-OFL.txt',
   '/assets/fonts/archivo-latin.woff2', '/assets/fonts/martian-mono-OFL.txt',
   '/assets/fonts/martian-mono-latin.woff2', '/assets/js/search.js', ...legacyPosts
@@ -154,27 +152,6 @@ function checkHomeNavigation() {
   }
 }
 
-function checkArtwork() {
-  const artworks = [
-    ['/', 'refuge.webp', 'Paddle_tug_Refuge_towing_out_of_Whitehaven_Harbour,_1901_RMG_PY9121.jpg'],
-    [legacyPosts[0], 'dry-dock.webp', 'Ship-building;_a_dry_dock._Engraving_by_W._Miller,_1848,_aft_Wellcome_V0024377.jpg', true],
-    [legacyPosts[1], 'marine-engine.webp', 'Engineering;_a_steam_engine,_on_board_a_ship._Engraving_c.18_Wellcome_V0024629.jpg', true],
-    [legacyPosts[2], 'steam-packet.webp', 'The_Mail_Steam_Packet_from_Calais_to_Dover,_Crossing_the_Channel_Against_Wind_and_Tide_(BM_1876,0510.263).jpg'],
-    [legacyPosts[3], 'tug-engraving.webp', 'Stern_paddle-wheel_steam_tugboat_towing_British_warship_LCCN2006691756.jpg']
-  ];
-  for (const [route, image, source, needsLicense] of artworks) {
-    const tags = htmlTags(fs.readFileSync(routeFile(route), 'utf8'));
-    assert.ok(tags.some(tag => tag.name === 'img' && tag.attributes.src === `/assets/img/editorial/${image}`
-      && tag.attributes.alt), `Missing credited artwork on ${route}`);
-    assert.ok(tags.some(tag => tag.name === 'a' && tag.attributes.href === `https://commons.wikimedia.org/wiki/File:${source}`),
-      `Missing artwork source on ${route}`);
-    if (needsLicense) {
-      assert.ok(tags.some(tag => tag.name === 'a' && tag.attributes.href === 'https://creativecommons.org/licenses/by/4.0/'),
-        `Missing artwork license on ${route}`);
-    }
-  }
-}
-
 function checkLab() {
   const tags = htmlTags(fs.readFileSync(routeFile('/lab/'), 'utf8'));
   const details = tags.filter(tag => tag.name === 'details' && tag.attributes.name === 'risk-scope');
@@ -293,7 +270,6 @@ async function main() {
   checkLinks(listFiles(output));
   checkFeeds();
   checkHomeNavigation();
-  checkArtwork();
   checkLab();
   await checkSearchPage(checkSearchIndexes());
   console.log('Legacy routes, lab links, RSS, sitemap and full-text search passed.');

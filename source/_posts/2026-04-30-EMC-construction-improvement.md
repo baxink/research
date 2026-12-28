@@ -3,7 +3,6 @@ title: "纯电动拖轮建造阶段 EMC 与过电压控制改进建议"
 date: 2026-04-30
 categories: [[技术案例], [EMC]]
 description: "从充电末期的局部过电压与电磁干扰出发，梳理线缆布置、屏蔽接地和调试阶段的改进措施。"
-artwork: engine
 permalink: 技术案例/emc/2026/04/30/EMC-construction-improvement.html
 ---
 

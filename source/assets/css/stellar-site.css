@@ -1,12 +1,5 @@
 /* Site-specific styling over Stellar's original layouts. */
-.sidebar-artwork { margin: 1.25rem 0 0; }
-.sidebar-artwork img { width: 100%; aspect-ratio: 1.95; object-fit: cover; object-position: 38% 51%; filter: grayscale(1); border-radius: 6px; display: block; }
-.sidebar-artwork figcaption { color: #65788b; font-size: .72rem; line-height: 1.6; margin-top: .35rem; word-break: normal; overflow-wrap: break-word; text-align: left; }
-.sidebar-artwork a { color: inherit; }
 .article-deck { margin: 1rem 0 2.8rem; }
-.article-artwork { margin: 2rem 0; }
-.article-artwork img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
-.article-artwork figcaption { color: #667789; font-size: .84rem; line-height: 1.6; margin-top: .5rem; }
 .footnote-ref a { text-decoration: none; }
 .footnotes { font-size: .9em; overflow-wrap: anywhere; }
 .post-list .post-card .post-title { font-weight: 650; }

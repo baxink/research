@@ -3,7 +3,6 @@ title: "某自主航行纯电拖轮风险评估的不足及分析"
 date: 2026-11-15
 categories: [技术案例]
 description: "从一份动力系统 FMEA 出发，分析自主航行风险评估还需覆盖的故障后果、控制交互与验证证据。"
-artwork: tug
 permalink: 技术案例/2026/11/15/autonomous-electric-tug-risk-assessment.html
 ---
 

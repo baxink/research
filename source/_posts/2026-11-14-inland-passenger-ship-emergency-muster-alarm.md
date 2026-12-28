@@ -3,7 +3,6 @@ title: "某内河客船紧急集合报警缺陷分析"
 date: 2026-11-14
 categories: [技术案例]
 description: "以一艘内河客船的报警缺陷为例，追溯旅客与船员紧急集合报警在不同规则版本中的适用要求。"
-artwork: packet
 permalink: 技术案例/2026/11/14/inland-passenger-ship-emergency-muster-alarm.html
 ---
 

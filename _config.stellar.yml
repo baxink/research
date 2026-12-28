@@ -7,7 +7,7 @@ sidebar:
     lab: '[实验室](/lab/)'
     about: '[关于](/about/)'
   widgets:
-    home: search, recent, harbour
+    home: search, recent
     blog_index: search, recent
     others: search, recent
     post: search, toc

@@ -10,10 +10,3 @@ toc:
   list_number: false
   min_depth: 1
   max_depth: 4
-harbour:
-  layout: markdown
-  content: |
-    <figure class="sidebar-artwork">
-      <img src="/assets/img/editorial/refuge.webp" alt="水彩画中一艘明轮拖船拖带帆船驶出怀特黑文港" decoding="async">
-      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Paddle_tug_Refuge_towing_out_of_Whitehaven_Harbour,_1901_RMG_PY9121.jpg">明轮拖船 Refuge 驶出怀特黑文港 · Charles J. de Lacey · 1901 · Royal Museums Greenwich</a> · 裁剪</figcaption>
-    </figure>
